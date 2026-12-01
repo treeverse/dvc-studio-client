@@ -34,5 +34,6 @@ repos:
     hooks:
       - id: pretty-format-toml
         args: [--autofix, --no-sort]
+        additional_dependencies: [toml-sort==0.24.4]
       - id: pretty-format-yaml
         args: [--autofix, --indent, '2', '--offset', '2', --preserve-quotes]

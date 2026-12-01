@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -862,11 +862,11 @@ studio_url (Optional[str]): Base URL of Studio UI (if self-hosted).
     <span class="n">studio_repo_url</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">studio_url</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get studio config options.</span>
+<span class="w">    </span><span class="sd">"""Get studio config options.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">    ----</span>
-<span class="sd">        dvc_studio_config (Optional[dict]): Dict returned by dvc.Repo.config[&quot;studio&quot;].</span>
+<span class="sd">        dvc_studio_config (Optional[dict]): Dict returned by dvc.Repo.config["studio"].</span>
 <span class="sd">        offline (bool): Whether offline mode is enabled. Default: false.</span>
 <span class="sd">        studio_token (Optional[str]): Studio access token obtained from the UI.</span>
 <span class="sd">        studio_repo_url (Optional[str]): URL of the Git repository that has been</span>
@@ -882,11 +882,11 @@ studio_url (Optional[str]): Base URL of Studio UI (if self-hosted).
 <span class="sd">    Example:</span>
 <span class="sd">    -------</span>
 <span class="sd">                {</span>
-<span class="sd">                    &quot;token&quot;: &quot;mytoken&quot;,</span>
-<span class="sd">                    &quot;repo_url&quot;: &quot;git@github.com:iterative/dvc-studio-client.git&quot;,</span>
-<span class="sd">                    &quot;url&quot;: &quot;https://studio.datachain.ai&quot;,</span>
+<span class="sd">                    "token": "mytoken",</span>
+<span class="sd">                    "repo_url": "git@github.com:iterative/dvc-studio-client.git",</span>
+<span class="sd">                    "url": "https://studio.datachain.ai",</span>
 <span class="sd">                }</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">config</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">dvc_studio_config</span><span class="p">:</span>
         <span class="n">dvc_studio_config</span> <span class="o">=</span> <span class="p">{}</span>
@@ -894,55 +894,55 @@ studio_url (Optional[str]): Base URL of Studio UI (if self-hosted).
     <span class="k">def</span><span class="w"> </span><span class="nf">to_bool</span><span class="p">(</span><span class="n">var</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">var</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
-        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">&quot;1|y|yes|true&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">var</span><span class="p">),</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">I</span><span class="p">))</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"1|y|yes|true"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">var</span><span class="p">),</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">I</span><span class="p">))</span>
 
     <span class="n">offline</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">offline</span>
         <span class="ow">or</span> <span class="n">to_bool</span><span class="p">(</span><span class="n">getenv</span><span class="p">(</span><span class="n">DVC_STUDIO_OFFLINE</span><span class="p">))</span>
-        <span class="ow">or</span> <span class="n">to_bool</span><span class="p">(</span><span class="n">dvc_studio_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;offline&quot;</span><span class="p">))</span>
+        <span class="ow">or</span> <span class="n">to_bool</span><span class="p">(</span><span class="n">dvc_studio_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"offline"</span><span class="p">))</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="n">offline</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Offline mode enabled. Skipping `post_studio_live_metrics`&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Offline mode enabled. Skipping `post_studio_live_metrics`"</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">{}</span>
 
     <span class="n">studio_token</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">studio_token</span>
         <span class="ow">or</span> <span class="n">getenv</span><span class="p">(</span><span class="n">DVC_STUDIO_TOKEN</span><span class="p">)</span>
         <span class="ow">or</span> <span class="n">getenv</span><span class="p">(</span><span class="n">STUDIO_TOKEN</span><span class="p">)</span>
-        <span class="ow">or</span> <span class="n">dvc_studio_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;token&quot;</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">dvc_studio_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"token"</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">studio_token</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">DVC_STUDIO_TOKEN</span><span class="si">}</span><span class="s2"> not found. Skipping `post_studio_live_metrics`&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DVC_STUDIO_TOKEN</span><span class="si">}</span><span class="s2"> not found. Skipping `post_studio_live_metrics`"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="p">{}</span>
-    <span class="n">config</span><span class="p">[</span><span class="s2">&quot;token&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">studio_token</span>
+    <span class="n">config</span><span class="p">[</span><span class="s2">"token"</span><span class="p">]</span> <span class="o">=</span> <span class="n">studio_token</span>
 
     <span class="n">studio_repo_url</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">studio_repo_url</span>
         <span class="ow">or</span> <span class="n">getenv</span><span class="p">(</span><span class="n">DVC_STUDIO_REPO_URL</span><span class="p">)</span>
         <span class="ow">or</span> <span class="n">getenv</span><span class="p">(</span><span class="n">STUDIO_REPO_URL</span><span class="p">)</span>
-        <span class="ow">or</span> <span class="n">dvc_studio_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;repo_url&quot;</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">dvc_studio_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"repo_url"</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="k">if</span> <span class="n">studio_repo_url</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">DVC_STUDIO_REPO_URL</span><span class="si">}</span><span class="s2"> not found. Trying to automatically find it.&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DVC_STUDIO_REPO_URL</span><span class="si">}</span><span class="s2"> not found. Trying to automatically find it."</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">studio_repo_url</span> <span class="o">=</span> <span class="n">get_studio_repo_url</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">studio_repo_url</span><span class="p">:</span>
-        <span class="n">config</span><span class="p">[</span><span class="s2">&quot;repo_url&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">studio_repo_url</span>
+        <span class="n">config</span><span class="p">[</span><span class="s2">"repo_url"</span><span class="p">]</span> <span class="o">=</span> <span class="n">studio_repo_url</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">DVC_STUDIO_REPO_URL</span><span class="si">}</span><span class="s2"> not found. Skipping `post_studio_live_metrics`&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DVC_STUDIO_REPO_URL</span><span class="si">}</span><span class="s2"> not found. Skipping `post_studio_live_metrics`"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="p">{}</span>
 
-    <span class="n">studio_url</span> <span class="o">=</span> <span class="n">studio_url</span> <span class="ow">or</span> <span class="n">getenv</span><span class="p">(</span><span class="n">DVC_STUDIO_URL</span><span class="p">)</span> <span class="ow">or</span> <span class="n">dvc_studio_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;url&quot;</span><span class="p">)</span>
+    <span class="n">studio_url</span> <span class="o">=</span> <span class="n">studio_url</span> <span class="ow">or</span> <span class="n">getenv</span><span class="p">(</span><span class="n">DVC_STUDIO_URL</span><span class="p">)</span> <span class="ow">or</span> <span class="n">dvc_studio_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"url"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">studio_url</span><span class="p">:</span>
-        <span class="n">config</span><span class="p">[</span><span class="s2">&quot;url&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">studio_url</span>
+        <span class="n">config</span><span class="p">[</span><span class="s2">"url"</span><span class="p">]</span> <span class="o">=</span> <span class="n">studio_url</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">DVC_STUDIO_URL</span><span class="si">}</span><span class="s2"> not found. Using </span><span class="si">{</span><span class="n">DEFAULT_STUDIO_URL</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
-        <span class="n">config</span><span class="p">[</span><span class="s2">&quot;url&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">DEFAULT_STUDIO_URL</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DVC_STUDIO_URL</span><span class="si">}</span><span class="s2"> not found. Using </span><span class="si">{</span><span class="n">DEFAULT_STUDIO_URL</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="n">config</span><span class="p">[</span><span class="s2">"url"</span><span class="p">]</span> <span class="o">=</span> <span class="n">DEFAULT_STUDIO_URL</span>
 
     <span class="k">return</span> <span class="n">config</span>
 </code></pre></div></td></tr></table></div>
@@ -1023,10 +1023,10 @@ studio_url (Optional[str]): Base URL of Studio UI (if self-hosted).
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

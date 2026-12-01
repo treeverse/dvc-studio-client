@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -957,10 +957,10 @@ studio_url (Optional[str]): Base URL of Studio UI (if self-hosted).
 <span class="normal">273</span>
 <span class="normal">274</span>
 <span class="normal">275</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">post_live_metrics</span><span class="p">(</span>  <span class="c1"># noqa: C901,PLR0912,PLR0913</span>
-    <span class="n">event_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;start&quot;</span><span class="p">,</span> <span class="s2">&quot;data&quot;</span><span class="p">,</span> <span class="s2">&quot;done&quot;</span><span class="p">],</span>
+    <span class="n">event_type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">,</span> <span class="s2">"done"</span><span class="p">],</span>
     <span class="n">baseline_sha</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">client</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;dvc&quot;</span><span class="p">,</span> <span class="s2">&quot;dvclive&quot;</span><span class="p">],</span>
+    <span class="n">client</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"dvc"</span><span class="p">,</span> <span class="s2">"dvclive"</span><span class="p">],</span>
     <span class="n">experiment_rev</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">machine</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">message</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -975,7 +975,7 @@ studio_url (Optional[str]): Base URL of Studio UI (if self-hosted).
     <span class="n">studio_url</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">subdir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Post `event_type` to Studio&#39;s `api/live`.</span>
+<span class="w">    </span><span class="sd">"""Post `event_type` to Studio's `api/live`.</span>
 
 <span class="sd">    Requires the environment variable `DVC_STUDIO_TOKEN` to be set.</span>
 <span class="sd">    If the environment variable `DVC_STUDIO_REPO_URL` is not set, will attempt to</span>
@@ -983,37 +983,37 @@ studio_url (Optional[str]): Base URL of Studio UI (if self-hosted).
 
 <span class="sd">    Args:</span>
 <span class="sd">    ----</span>
-<span class="sd">        event_type (Literal[&quot;start&quot;, &quot;data&quot;, &quot;done&quot;]): Type of the event.</span>
+<span class="sd">        event_type (Literal["start", "data", "done"]): Type of the event.</span>
 <span class="sd">        baseline_sha (str): SHA of the commit from which the experiment starts.</span>
 <span class="sd">        name (str): Name of the experiment.</span>
 <span class="sd">            Automatically generated by DVC(Live) or manually passed by the user.</span>
 <span class="sd">            (baseline_sha, name) is a unique identifier of the experiment.</span>
-<span class="sd">        client (Literal[&quot;dvc&quot;, &quot;dvclive&quot;]): Name of the client.</span>
+<span class="sd">        client (Literal["dvc", "dvclive"]): Name of the client.</span>
 <span class="sd">        experiment_rev (Optional[str]): SHA of the revision created for</span>
 <span class="sd">            the experiment.</span>
-<span class="sd">            Only used when `event_type=&quot;done&quot;`.</span>
+<span class="sd">            Only used when `event_type="done"`.</span>
 <span class="sd">            Only used when</span>
 <span class="sd">        machine (Optional[Dict[str, Any]]): Information about the machine</span>
 <span class="sd">            running the experiment.</span>
 <span class="sd">            Defaults to `None`.</span>
 <span class="sd">            ```</span>
 <span class="sd">            machine={</span>
-<span class="sd">                &quot;cpu&quot;: 0.94</span>
-<span class="sd">                &quot;memory&quot;: 0.99</span>
-<span class="sd">                &quot;cloud&quot;: &quot;aws&quot;</span>
-<span class="sd">                &quot;instance&quot;: &quot;t2.micro&quot;</span>
+<span class="sd">                "cpu": 0.94</span>
+<span class="sd">                "memory": 0.99</span>
+<span class="sd">                "cloud": "aws"</span>
+<span class="sd">                "instance": "t2.micro"</span>
 <span class="sd">            }</span>
 <span class="sd">            ```</span>
 <span class="sd">        message: (Optional[str]): Custom message to be displayed as the commit</span>
 <span class="sd">            message in Studio UI.</span>
 <span class="sd">        metrics (Optional[Dict[str, Any]]): Updates to DVC metric files.</span>
 <span class="sd">            Defaults to `None`.</span>
-<span class="sd">            Only used when `event_type=&quot;data&quot;`.</span>
+<span class="sd">            Only used when `event_type="data"`.</span>
 <span class="sd">            ```</span>
 <span class="sd">            metrics={</span>
-<span class="sd">                &quot;dvclive/metrics.json&quot;: {</span>
-<span class="sd">                    &quot;data&quot;: {</span>
-<span class="sd">                        &quot;foo&quot;: 1.0</span>
+<span class="sd">                "dvclive/metrics.json": {</span>
+<span class="sd">                    "data": {</span>
+<span class="sd">                        "foo": 1.0</span>
 <span class="sd">                    }</span>
 <span class="sd">                }</span>
 <span class="sd">            }</span>
@@ -1022,27 +1022,27 @@ studio_url (Optional[str]): Base URL of Studio UI (if self-hosted).
 <span class="sd">            Defaults to `None`.</span>
 <span class="sd">            ```</span>
 <span class="sd">            params={</span>
-<span class="sd">                &quot;dvclive/params.yaml&quot;: {</span>
-<span class="sd">                    &quot;foo&quot;: &quot;bar&quot;</span>
+<span class="sd">                "dvclive/params.yaml": {</span>
+<span class="sd">                    "foo": "bar"</span>
 <span class="sd">                }</span>
 <span class="sd">            }</span>
 <span class="sd">            ```</span>
 <span class="sd">        plots (Optional[Dict[str, Any]]): Updates to DVC plots files.</span>
 <span class="sd">            Defaults to `None`.</span>
-<span class="sd">            Only used when `event_type=&quot;data&quot;`.</span>
+<span class="sd">            Only used when `event_type="data"`.</span>
 <span class="sd">            ```</span>
 <span class="sd">            plots={</span>
-<span class="sd">                &quot;dvclive/plots/metrics/foo.tsv&quot;: {</span>
-<span class="sd">                    &quot;data&quot;: [{&quot;step&quot;: 0, &quot;foo&quot;: 1.0}]</span>
+<span class="sd">                "dvclive/plots/metrics/foo.tsv": {</span>
+<span class="sd">                    "data": [{"step": 0, "foo": 1.0}]</span>
 <span class="sd">                },</span>
-<span class="sd">                &quot;dvclive/plots/images/bar.png&quot;: {</span>
-<span class="sd">                    &quot;image&quot;: &quot;base64-string&quot;</span>
+<span class="sd">                "dvclive/plots/images/bar.png": {</span>
+<span class="sd">                    "image": "base64-string"</span>
 <span class="sd">                }</span>
 <span class="sd">            }</span>
 <span class="sd">            ```</span>
 <span class="sd">        step (Optional[int]): Current step of the training loop.</span>
 <span class="sd">            Usually comes from DVCLive `Live.step` property.</span>
-<span class="sd">            Required in when `event_type=&quot;data&quot;`.</span>
+<span class="sd">            Required in when `event_type="data"`.</span>
 <span class="sd">            Defaults to `None`.</span>
 <span class="sd">        dvc_studio_config (Optional[Dict]): DVC config options for Studio.</span>
 <span class="sd">        offline (bool): Whether offline mode is enabled.</span>
@@ -1056,8 +1056,8 @@ studio_url (Optional[str]): Base URL of Studio UI (if self-hosted).
 <span class="sd">        Optional[bool]:</span>
 <span class="sd">            `True` - if received status code 200 from Studio.</span>
 <span class="sd">            `False` - if received other status code or RequestException raised.</span>
-<span class="sd">            `None`- if prerequisites weren&#39;t met and the request was not sent.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">            `None`- if prerequisites weren't met and the request was not sent.</span>
+<span class="sd">    """</span>
     <span class="n">config</span> <span class="o">=</span> <span class="n">get_studio_config</span><span class="p">(</span>
         <span class="n">dvc_studio_config</span><span class="o">=</span><span class="n">dvc_studio_config</span><span class="p">,</span>
         <span class="n">offline</span><span class="o">=</span><span class="n">offline</span><span class="p">,</span>
@@ -1070,41 +1070,41 @@ studio_url (Optional[str]): Base URL of Studio UI (if self-hosted).
         <span class="k">return</span> <span class="kc">None</span>
 
     <span class="n">body</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="n">event_type</span><span class="p">,</span>
-        <span class="s2">&quot;repo_url&quot;</span><span class="p">:</span> <span class="n">config</span><span class="p">[</span><span class="s2">&quot;repo_url&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;baseline_sha&quot;</span><span class="p">:</span> <span class="n">baseline_sha</span><span class="p">,</span>
-        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
-        <span class="s2">&quot;client&quot;</span><span class="p">:</span> <span class="n">client</span><span class="p">,</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="n">event_type</span><span class="p">,</span>
+        <span class="s2">"repo_url"</span><span class="p">:</span> <span class="n">config</span><span class="p">[</span><span class="s2">"repo_url"</span><span class="p">],</span>
+        <span class="s2">"baseline_sha"</span><span class="p">:</span> <span class="n">baseline_sha</span><span class="p">,</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+        <span class="s2">"client"</span><span class="p">:</span> <span class="n">client</span><span class="p">,</span>
     <span class="p">}</span>
 
     <span class="k">if</span> <span class="n">params</span><span class="p">:</span>
-        <span class="n">body</span><span class="p">[</span><span class="s2">&quot;params&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">params</span>
+        <span class="n">body</span><span class="p">[</span><span class="s2">"params"</span><span class="p">]</span> <span class="o">=</span> <span class="n">params</span>
 
     <span class="k">if</span> <span class="n">metrics</span><span class="p">:</span>
-        <span class="n">body</span><span class="p">[</span><span class="s2">&quot;metrics&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">metrics</span>
+        <span class="n">body</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">]</span> <span class="o">=</span> <span class="n">metrics</span>
 
     <span class="k">if</span> <span class="n">machine</span><span class="p">:</span>
-        <span class="n">body</span><span class="p">[</span><span class="s2">&quot;machine&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">machine</span>
+        <span class="n">body</span><span class="p">[</span><span class="s2">"machine"</span><span class="p">]</span> <span class="o">=</span> <span class="n">machine</span>
 
-    <span class="k">if</span> <span class="n">event_type</span> <span class="o">==</span> <span class="s2">&quot;start&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">event_type</span> <span class="o">==</span> <span class="s2">"start"</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">message</span><span class="p">:</span>
             <span class="c1"># Cutting the message to match the commit title length limit.</span>
-            <span class="n">body</span><span class="p">[</span><span class="s2">&quot;message&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">message</span><span class="p">[:</span><span class="mi">72</span><span class="p">]</span>
+            <span class="n">body</span><span class="p">[</span><span class="s2">"message"</span><span class="p">]</span> <span class="o">=</span> <span class="n">message</span><span class="p">[:</span><span class="mi">72</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">subdir</span><span class="p">:</span>
-            <span class="n">body</span><span class="p">[</span><span class="s2">&quot;subdir&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">subdir</span>
-    <span class="k">elif</span> <span class="n">event_type</span> <span class="o">==</span> <span class="s2">&quot;data&quot;</span><span class="p">:</span>
+            <span class="n">body</span><span class="p">[</span><span class="s2">"subdir"</span><span class="p">]</span> <span class="o">=</span> <span class="n">subdir</span>
+    <span class="k">elif</span> <span class="n">event_type</span> <span class="o">==</span> <span class="s2">"data"</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">step</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Missing `step` in `data` event.&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Missing `step` in `data` event."</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">None</span>
-        <span class="n">body</span><span class="p">[</span><span class="s2">&quot;step&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">step</span>
+        <span class="n">body</span><span class="p">[</span><span class="s2">"step"</span><span class="p">]</span> <span class="o">=</span> <span class="n">step</span>
         <span class="k">if</span> <span class="n">plots</span><span class="p">:</span>
-            <span class="n">body</span><span class="p">[</span><span class="s2">&quot;plots&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">plots</span>
-    <span class="k">elif</span> <span class="n">event_type</span> <span class="o">==</span> <span class="s2">&quot;done&quot;</span><span class="p">:</span>
+            <span class="n">body</span><span class="p">[</span><span class="s2">"plots"</span><span class="p">]</span> <span class="o">=</span> <span class="n">plots</span>
+    <span class="k">elif</span> <span class="n">event_type</span> <span class="o">==</span> <span class="s2">"done"</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">experiment_rev</span><span class="p">:</span>
-            <span class="n">body</span><span class="p">[</span><span class="s2">&quot;experiment_rev&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">experiment_rev</span>
+            <span class="n">body</span><span class="p">[</span><span class="s2">"experiment_rev"</span><span class="p">]</span> <span class="o">=</span> <span class="n">experiment_rev</span>
 
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid `event_type`: </span><span class="si">{</span><span class="n">event_type</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># type: ignore[unreachable]</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid `event_type`: </span><span class="si">{</span><span class="n">event_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># type: ignore[unreachable]</span>
         <span class="k">return</span> <span class="kc">None</span>
 
     <span class="k">try</span><span class="p">:</span>
@@ -1113,13 +1113,13 @@ studio_url (Optional[str]): Base URL of Studio UI (if self-hosted).
         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">humanize_error</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span>
         <span class="k">return</span> <span class="kc">None</span>
 
-    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;post_studio_live_metrics `</span><span class="si">{</span><span class="n">event_type</span><span class="si">=}</span><span class="s2">`&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"post_studio_live_metrics `</span><span class="si">{</span><span class="n">event_type</span><span class="si">=}</span><span class="s2">`"</span><span class="p">)</span>
 
-    <span class="n">path</span> <span class="o">=</span> <span class="n">getenv</span><span class="p">(</span><span class="n">STUDIO_ENDPOINT</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;api/live&quot;</span>
-    <span class="n">url</span> <span class="o">=</span> <span class="n">urljoin</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;url&quot;</span><span class="p">],</span> <span class="n">path</span><span class="p">)</span>
-    <span class="n">token</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">&quot;token&quot;</span><span class="p">]</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">getenv</span><span class="p">(</span><span class="n">STUDIO_ENDPOINT</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"api/live"</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="n">urljoin</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"url"</span><span class="p">],</span> <span class="n">path</span><span class="p">)</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"token"</span><span class="p">]</span>
 
-    <span class="k">if</span> <span class="n">body</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;data&quot;</span> <span class="ow">or</span> <span class="s2">&quot;plots&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">body</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">body</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"data"</span> <span class="ow">or</span> <span class="s2">"plots"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">body</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">_single_post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">_post_in_chunks</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
@@ -1201,10 +1201,10 @@ studio_url (Optional[str]): Base URL of Studio UI (if self-hosted).
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
